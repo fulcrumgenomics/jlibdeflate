@@ -57,7 +57,7 @@ spotless {
 
 scmVersion {
     tag {
-        prefix.set("v")         // tags are v0.1.0, v0.2.0, etc.
+        prefix.set("v")         // tags are v1.27.0, v1.27.1, etc.
         versionSeparator.set("") // no separator between prefix and version
     }
     versionIncrementer("incrementPatch")  // default: bump patch for next SNAPSHOT
