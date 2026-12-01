@@ -102,8 +102,9 @@ git commit -m "Bump libdeflate to v1.XX"
 
 After bumping:
 1. Run the full test suite
-2. Update the version reference in `README.md`
+2. Update the bundled libdeflate version in `README.md`
 3. Test on all supported platforms (via CI or manual testing)
+4. Release it as `v1.XX.0` (see [Versioning](#versioning)), first pointing `README.md`'s installation and benchmarking snippets at that version
 
 ## Testing Guidelines
 
@@ -115,10 +116,15 @@ After bumping:
 
 ## Versioning
 
+jlibdeflate versions are `{libdeflate major}.{libdeflate minor}.{jlibdeflate release}`. The first two components match the bundled libdeflate version, and the last counts jlibdeflate releases against that libdeflate version, starting at `0`:
+
+- The first release after a libdeflate bump is `X.Y.0` (e.g., `1.27.0` for libdeflate v1.27)
+- Any later release that keeps the same libdeflate increments the last component (e.g., `1.27.1`), whether it contains fixes, new features, or (rarely, and called out in the release notes) breaking API changes
+
 Versions are derived automatically from git tags using the [axion-release-plugin](https://github.com/allegro/axion-release-plugin).  There is no version string in any build file.
 
-- **Tagged commits** (e.g., `v0.2.0`) produce release version `0.2.0`
-- **Untagged commits** after a tag produce `{next-patch}-SNAPSHOT` (e.g., `0.2.1-SNAPSHOT`)
+- **Tagged commits** (e.g., `v1.27.0`) produce release version `1.27.0`
+- **Untagged commits** after a tag produce the next patch version with the short commit hash appended (e.g., `1.27.1-a1b2c3d`).  This is still the case after a libdeflate bump lands on `main`, until its `vX.Y.0` tag is pushed.
 - **No tags at all** produces `0.1.0-SNAPSHOT` (the default initial version)
 
 Check the current version:
@@ -138,12 +144,13 @@ Every push to `main` automatically publishes a SNAPSHOT to Sonatype Central's sn
 ### Production Releases
 
 1. Ensure CI is green on `main`
-2. Tag the commit and push:
+2. Make sure the version snippets in `README.md` point at the version being released
+3. Tag the commit with the version chosen per [Versioning](#versioning), and push:
    ```bash
-   git tag v0.2.0
-   git push origin v0.2.0
+   git tag v1.27.0
+   git push origin v1.27.0
    ```
-3. The [Release workflow](.github/workflows/release.yml) will:
+4. The [Release workflow](.github/workflows/release.yml) will:
    - Build native libraries for all 5 platforms (linux-x86_64, linux-aarch64, osx-x86_64, osx-aarch64, windows-x86_64)
    - Assemble a fat JAR containing all native libraries
    - Sign and publish to Maven Central

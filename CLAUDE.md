@@ -65,4 +65,4 @@ Java code uses [Palantir Java Format](https://github.com/palantir/palantir-java-
 
 ## Versioning
 
-Versions are derived from git tags via axion-release-plugin. Tags like `v0.2.0` produce release version `0.2.0`; untagged commits produce `{next-patch}-SNAPSHOT`.
+Versions are `{libdeflate major}.{libdeflate minor}.{jlibdeflate release}`: the first release after a libdeflate bump is `X.Y.0`, and later releases with the same libdeflate increment the last component. They are derived from git tags via axion-release-plugin: tags like `v1.27.0` produce release version `1.27.0`; untagged commits produce `{next-patch}-{short commit hash}`.

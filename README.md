@@ -52,7 +52,7 @@ libdeflate automatically detects and uses the best available SIMD instructions a
 
 ```kotlin
 dependencies {
-    implementation("com.fulcrumgenomics:jlibdeflate:0.2.0")
+    implementation("com.fulcrumgenomics:jlibdeflate:1.27.0")
 }
 ```
 
@@ -62,7 +62,7 @@ dependencies {
 <dependency>
     <groupId>com.fulcrumgenomics</groupId>
     <artifactId>jlibdeflate</artifactId>
-    <version>0.2.0</version>
+    <version>1.27.0</version>
 </dependency>
 ```
 
@@ -71,8 +71,8 @@ dependencies {
 `libdeflate` is significantly faster than the JDK's zlib based compression, but how much faster can vary significantly by platform.  To test on your platform of choice prepare an _uncompressed_ input file representative of the data you'll be working with, then:
 
 ```shell
-wget https://github.com/fulcrumgenomics/jlibdeflate/releases/download/v0.2.0/jlibdeflate-0.2.0.jar
-java -Xmx8g -jar jlibdeflate-0.2.0.jar benchmark --input <your input> --level 6 --iterations 3
+wget https://github.com/fulcrumgenomics/jlibdeflate/releases/download/v1.27.0/jlibdeflate-1.27.0.jar
+java -Xmx8g -jar jlibdeflate-1.27.0.jar benchmark --input <your input> --level 6 --iterations 3
 ```
 
 The following shows the output of benchmarking with a 2.5G input file of genomic data on an Amazon EC2 `M6i.large` instance with `AVX-512` support and an EBS volume with provisioned throughput:
@@ -179,6 +179,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for full build instructions, how to bump 
 ## libdeflate Version
 
 This release bundles **libdeflate v1.27**.
+
+jlibdeflate's version tracks the bundled libdeflate: the first two components are the libdeflate version, and the last numbers jlibdeflate's own releases against it. For example, `1.27.0` is the first release bundling libdeflate v1.27, and `1.27.1` would be a later release still bundling v1.27. The last component is therefore not a semver patch number: a jlibdeflate-only release may add features, and any breaking API change will be called out in the release notes. Releases before `1.27.0` (`0.1.0`, `0.2.0`) used independent version numbers.
 
 ## License
 
