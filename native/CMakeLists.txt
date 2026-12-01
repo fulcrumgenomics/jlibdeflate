@@ -1,4 +1,10 @@
 cmake_minimum_required(VERSION 3.14)
+
+# Minimum macOS version the shipped dylib supports.  Without this the floor
+# follows the build host's macOS version, so it would silently rise whenever the
+# CI runners are upgraded.  Must be set before project().
+set(CMAKE_OSX_DEPLOYMENT_TARGET "14.0" CACHE STRING "Minimum macOS version to target" FORCE)
+
 project(jlibdeflate C)
 
 # Build libdeflate as a static library (linked into our shared lib)
