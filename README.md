@@ -159,8 +159,8 @@ long value = crc32.getValue();
 
 ## Performance Notes
 
-- **Buffer pinning**: `byte[]` methods use `GetPrimitiveArrayCritical`, which pins the array in the JVM heap during the compress/decompress call.  The critical section is held only for the duration of the libdeflate call itself (microseconds for typical 64KB blocks) and does not block GC for any appreciable time.
-- **Direct ByteBuffer**: For applications that process many buffers in parallel, direct `ByteBuffer` methods are preferable because they use `GetDirectBufferAddress`, which involves no pinning and no GC interaction at all.
+- **Buffer pinning**: `byte[]` and heap `ByteBuffer` methods use `GetPrimitiveArrayCritical`, which pins the array in the JVM heap for the duration of the libdeflate call (microseconds for typical 64KB blocks).  How the JVM handles this depends on the GC and JDK: G1 before JDK 22 delays a pending GC until the call returns, while G1 on JDK 22+ ([JEP 423](https://openjdk.org/jeps/423)) instead pins the array's region, which is then retained and collected in a later GC.  The cost is usually negligible; to avoid it entirely, use direct buffers.
+- **Direct ByteBuffer**: For applications that process many buffers in parallel, direct `ByteBuffer` methods are preferable because they use `GetDirectBufferAddress`, which involves no pinning and no GC interaction at all.  Both the input and output buffers must be direct; if only one is, the call falls back to temporary heap arrays and `GetPrimitiveArrayCritical`.
 - **Reuse instances**: Allocating a compressor or decompressor has modest overhead.  For best performance, create one per thread and reuse it across many operations.
 
 ## Development
